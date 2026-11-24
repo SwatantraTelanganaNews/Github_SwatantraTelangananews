@@ -1,0 +1,24 @@
+name: build-and-test
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore
+        run: dotnet restore backend/SwatantraTelangana.Api/SwatantraTelangana.Api.csproj
+      - name: Build
+        run: dotnet build backend/SwatantraTelangana.Api/SwatantraTelangana.Api.csproj --configuration Release --no-restore
+      - name: Publish
+        run: dotnet publish backend/SwatantraTelangana.Api/SwatantraTelangana.Api.csproj --configuration Release --no-build --output ./artifacts/publish
+      - name: Build Docker image
+        run: docker build -t swatantra-telangana:${{ github.sha }} backend/SwatantraTelangana.Api

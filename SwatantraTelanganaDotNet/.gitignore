@@ -1,0 +1,28 @@
+wwwroot/uploads/*
+# .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Logs
+*.log
+restore-log.txt
+
+# Secrets
+.env
+.env.*
+appsettings.Development.json
+secrets.json
+
+# Node
+node_modules/
+dist/
+
+# IDE
+.vscode/
+.idea/
+
+# Publish
+publish/
