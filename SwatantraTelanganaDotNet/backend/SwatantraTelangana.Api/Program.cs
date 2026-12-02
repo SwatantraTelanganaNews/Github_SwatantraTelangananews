@@ -8,8 +8,7 @@ using Microsoft.IdentityModel.Tokens;
 using SwatantraTelangana.Api;
 
 var builder = WebApplication.CreateBuilder(args);
-var dbProvider = builder.Configuration["Database:Provider"] ?? "MySql";
-var mysqlConnection = builder.Configuration.GetConnectionString("MySql");
+var dbProvider = builder.Configuration["Database:Provider"] ?? "SqlServer";
 var sqlServerConnection = builder.Configuration.GetConnectionString("SqlServer");
 builder.Services.AddDbContext<AppDb>(options =>
 {
@@ -18,11 +17,7 @@ builder.Services.AddDbContext<AppDb>(options =>
         if (string.IsNullOrWhiteSpace(sqlServerConnection)) throw new InvalidOperationException("ConnectionStrings:SqlServer is required when Database:Provider=SqlServer.");
         options.UseSqlServer(sqlServerConnection);
     }
-    else
-    {
-        if (string.IsNullOrWhiteSpace(mysqlConnection)) throw new InvalidOperationException("ConnectionStrings:MySql is required when Database:Provider=MySql.");
-        options.UseMySql(mysqlConnection, ServerVersion.AutoDetect(mysqlConnection));
-    }
+   
 });
 builder.Services.AddScoped<IPasswordHasher<AppUser>, PasswordHasher<AppUser>>();
 builder.Services.AddCors(o => o.AddPolicy("site", p => p.WithOrigins(builder.Configuration.GetSection("Cors:Origins").Get<string[]>() ?? ["http://localhost:5500", "http://localhost:5000", "https://localhost:5001"]).AllowAnyHeader().AllowAnyMethod()));
